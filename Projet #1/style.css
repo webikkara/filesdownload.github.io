@@ -1,0 +1,275 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  min-height: 50vh;
+}
+
+.navbar {
+  width: 100%;
+  background: rgba(1, 53, 121, 0.9);
+  padding: 18px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.logo {
+  font-size: 40px;
+  font-weight: bold;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.03);
+  opacity: 0.9;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  width: 280px;
+  height: 50px;
+}
+
+/* 🔍 button */
+#searchBtn {
+  background: transparent;
+  color: white;
+  border: none;
+
+  padding: 10px 14px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-size: 25px;
+
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s;
+
+  transform: translateX(0) scale(1);
+}
+
+#searchBtn:hover {
+  background: #1e293b;
+  transform: scale(1.03);
+  opacity: 0.9;
+}
+
+#searchBtn.hidden {
+  opacity: 0;
+
+  transform:
+    translateX(20px) scale(0.7);
+
+  pointer-events: none;
+}
+
+/* hidden search area */
+.search-container {
+  position: absolute;
+  right: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  opacity: 0;
+
+  transform:
+    translateX(40px) scale(0.9);
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* OPEN STATE */
+.search-container.active {
+  opacity: 1;
+
+  transform:
+    translateX(0) scale(1);
+
+  pointer-events: auto;
+}
+
+#searchInput {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  width: 220px;
+  background: #0f172a;
+  color: white;
+}
+
+/* ✖ button */
+#closeBtn {
+  background: crimson;
+  color: white;
+  border: none;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  align-items: center;
+}
+
+#closeBtn:hover {
+  background: red;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  min-height: 100vh;
+  padding: 120px 20px 40px;
+  box-sizing: border-box;
+}
+
+.container {
+  text-align: center;
+  padding: 40px;
+  background: #1e293b;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  grid-area: auto;
+
+  width: 280px;
+  max-width: 90%;
+  box-sizing: border-box;
+
+  min-height: 230px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: #22c55e;
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #16a34a;
+  transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+
+  .navbar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 17px 30px;
+
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .search-box {
+    width: auto;
+  }
+
+  /* search area goes below navbar */
+  .search-container.active {
+    width: 100%;
+    margin-top: 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* center logo when search opens */
+  .navbar.search-open {
+    justify-content: center;
+  }
+
+  .navbar.search-open .logo {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    margin-bottom: -29px;
+  }
+
+  .navbar.search-open .search-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  #searchInput {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .cards {
+    padding: 100px 15px 30px;
+    gap: 20px;
+  }
+
+  .navbar.search-open .logo {
+
+    transform:
+      translate(-10px, -8px) scale(0.95);
+
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .navbar.search-open .search-container.active {
+    width: 100%;
+
+    justify-content: center;
+
+    transform:
+      translate(-5px, 10px) scale(1);
+
+    opacity: 1;
+  }
+}
